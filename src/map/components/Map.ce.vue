@@ -358,5 +358,13 @@ const markerIcon = reactive({
     right: var(--kvass-widgets-map-border-radius-top-right-gap, 0rem);
     top: var(--kvass-widgets-map-border-radius-top-right-gap, 0rem);
   }
+  &__address {
+    // full alpha makes chrome skip the top of the map canvas
+    background-color: color-mix(
+      in srgb,
+      var(--kvass-map-address-background, rgb(0 0 0 / 0.2)) 99%,
+      transparent
+    );
+  }
 }
 </style>
