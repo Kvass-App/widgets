@@ -1,6 +1,6 @@
 // DNB-fordelspriser (NOK eks. mva). Etablering og boligvelger øker med prosjektstørrelsen.
 export const prices = Object.freeze({
-  base: 1050,
+  base: 1100,
   onboarding: 12250,
   tiers: [
     { maxUnits: 30, license: 900, establishment: 20000, selector: 5250 },
