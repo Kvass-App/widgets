@@ -41,8 +41,9 @@ The browser remembers access in localStorage until the code changes.
 
 Rates and rules live in `pricing.js`. Monthly license is project license plus
 base package. Establishment (50 % discount) and unit selector setup follow the
-project size in tiers: 1–9, 10–29 and 30–80 units. Above 80 units an add-on is
-added per started 30 units, also on the license. Onboarding has 100 % discount.
+project size in tiers: 1–29, 30–80, 81–200 and 201–400 units. Above 400 units an
+add-on is added per started 200 units, also on the license. Onboarding has
+100 % discount.
 Prices are always shown as for a new customer.
 
 ## Submission
