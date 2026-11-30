@@ -3,12 +3,13 @@ export const prices = Object.freeze({
   base: 1050,
   onboarding: 12250,
   tiers: [
-    { maxUnits: 9, license: 1500, establishment: 15450, selector: 3500 },
-    { maxUnits: 29, license: 1500, establishment: 30850, selector: 5250 },
-    { maxUnits: 80, license: 1500, establishment: 46300, selector: 10500 },
+    { maxUnits: 29, license: 900, establishment: 20000, selector: 5250 },
+    { maxUnits: 80, license: 900, establishment: 20000, selector: 10500 },
+    { maxUnits: 200, license: 1500, establishment: 40000, selector: 24500 },
+    { maxUnits: 400, license: 2500, establishment: 50000, selector: 44500 },
   ],
-  // Per påbegynte 30 enheter over største trinn.
-  addOn: { units: 30, license: 150, establishment: 10500, selector: 3500 },
+  // Per påbegynte 200 enheter over største trinn.
+  addOn: { units: 200, license: 1000, establishment: 10000, selector: 20000 },
   packages: { dnb: 5900, custom: 12900, self: 0 },
 })
 export function validUnits(value) {
