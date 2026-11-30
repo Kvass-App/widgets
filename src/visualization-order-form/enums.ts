@@ -179,7 +179,7 @@ Det er også relevant for oss å se andre type bilder som du liker/ser for deg.`
   requiredFields: 'For å gå videre, må du fylle ut følgende:',
 
   acceptPrivacyStatement:
-    'Ved registrering godtar du vilkårene i <a target="_blank" href="https://legal.kvass.no/privacy/no">personvernerklæringen</a> vår.',
+    'Ved registrering godtar du vilkårene i <a target="_blank" href="https://www.kvass.no/legal/privacy">personvernerklæringen</a> vår.',
 
   leadContactForm:
     'Fyll inn din kontaktinformasjon, vi sender et uforpliktende tilbud',
