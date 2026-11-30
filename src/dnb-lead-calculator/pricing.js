@@ -3,8 +3,8 @@ export const prices = Object.freeze({
   base: 1050,
   onboarding: 12250,
   tiers: [
-    { maxUnits: 29, license: 900, establishment: 20000, selector: 5250 },
-    { maxUnits: 80, license: 900, establishment: 20000, selector: 10500 },
+    { maxUnits: 30, license: 900, establishment: 20000, selector: 5250 },
+    { maxUnits: 80, license: 900, establishment: 30000, selector: 10500 },
     { maxUnits: 200, license: 1500, establishment: 40000, selector: 24500 },
     { maxUnits: 400, license: 2500, establishment: 50000, selector: 44500 },
   ],
