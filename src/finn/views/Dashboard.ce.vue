@@ -67,17 +67,17 @@ const getStatus = (item: Ad) => {
     }
   }
 
-  if (!item.publishedAt) {
-    return {
-      label: 'Avpublisert',
-      variant: 'danger' as const,
-    }
-  }
-
   if (item.preview) {
     return {
       label: 'Utkast - Forhåndsvisning',
       variant: 'info' as const,
+    }
+  }
+
+  if (!item.publishedAt) {
+    return {
+      label: 'Avpublisert',
+      variant: 'danger' as const,
     }
   }
 
