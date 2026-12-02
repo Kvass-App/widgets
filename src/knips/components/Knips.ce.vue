@@ -222,6 +222,7 @@ onBeforeUnmount(() => lockPageScroll(false))
           <Button
             icon-right="fa-pro-light:times"
             data-field="close"
+            autofocus
             @click="item = null"
           />
         </template>
