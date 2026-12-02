@@ -1,7 +1,20 @@
 {
+  "cost": "Kosten",
   "delete": "Verwijderen",
+  "effectiveInterestRateShort": "eff. rente",
+  "effectiveInterestRateShortTitle": "Eff. rente",
+  "equity": "Eigen inbreng",
+  "exclJointDebt": "excl. gezamenlijke schuld",
   "goBack": "Ga terug",
+  "loanAmount": "Leenbedrag",
+  "loanCalculator": "Hypotheekcalculator",
   "lookAround": "Rondkijken",
+  "monthlyEstimate": "Geschat per maand",
+  "nominalInterestRate": "Nominale rente",
+  "nominalInterestRateShort": "nom. rente",
+  "purchasePrice": "Koopsom",
+  "repaymentPeriod": "Looptijd",
   "select": "Selecteer",
+  "total": "Totaal",
   "view360": "360°-weergave"
 }

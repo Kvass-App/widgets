@@ -4,6 +4,7 @@ import {
   getLabel as getLabelFactory,
   format as formatFactory,
   getLanguage,
+  Translate,
 } from '../../utils/index.js'
 import { Button } from '@kvass/ui'
 import Slider from './Slider.vue'
@@ -50,18 +51,19 @@ const {
 } = defineProps<Props>()
 
 const t = getLabelFactory(labels, {
-  purchasePrice: 'Kjøpesum',
-  equity: 'Egenkapital',
-  nominalInterestRate: 'Nominell rente',
-  nominalInterestRateShort: 'nom. rente',
-  effectiveInterestRateShort: 'eff. rente',
-  repaymentPeriod: 'Nedbetalingstid',
-  monthlyEstimate: 'Estimert pr. måned',
-  loanAmount: 'Lånesum',
-  cost: 'Kostnad',
-  total: 'Totalt',
-  loanCalculator: 'Lånekalkulator',
-  exclJointDebt: 'ekskl. fellesgjeld',
+  purchasePrice: Translate('purchasePrice'),
+  equity: Translate('equity'),
+  nominalInterestRate: Translate('nominalInterestRate'),
+  nominalInterestRateShort: Translate('nominalInterestRateShort'),
+  effectiveInterestRateShort: Translate('effectiveInterestRateShort'),
+  effectiveInterestRateShortTitle: Translate('effectiveInterestRateShortTitle'),
+  repaymentPeriod: Translate('repaymentPeriod'),
+  monthlyEstimate: Translate('monthlyEstimate'),
+  loanAmount: Translate('loanAmount'),
+  cost: Translate('cost'),
+  total: Translate('total'),
+  loanCalculator: Translate('loanCalculator'),
+  exclJointDebt: Translate('exclJointDebt'),
 })
 
 const currency = formatFactory('currency', {
@@ -69,7 +71,6 @@ const currency = formatFactory('currency', {
   currency: currencyProp,
 })
 
-const capitalize = (v) => v.charAt(0).toUpperCase() + v.substring(1)
 const percent = formatFactory('percent', {
   locale,
   maximumFractionDigits: 2,
@@ -216,7 +217,7 @@ const onPurchasePriceInput = () => {
 
     <div data-part="summary">
       <div>
-        {{ capitalize(t('effectiveInterestRateShort')) }}
+        {{ t('effectiveInterestRateShortTitle') }}
         {{ percent(effectiveRate) }}, {{ currency(loanAmount) }} /
         {{ years(repaymentPeriod) }}.
       </div>
