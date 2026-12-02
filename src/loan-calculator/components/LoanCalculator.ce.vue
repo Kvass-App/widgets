@@ -34,8 +34,8 @@ export interface Props {
 
 const {
   equityPercentDefault = 0.3,
-  equityPercentMin = 0.15,
-  equityPercentMax = 0.8,
+  equityPercentMin = 0.1,
+  equityPercentMax = 0.9,
   nominelInterestRateDefault = 4.5,
   nominelInterestRateMin = 0,
   nominelInterestRateMax = 10,
@@ -85,14 +85,20 @@ provide(
 )
 
 const purchasePriceInput = ref(purchasePrice)
-const equity = ref(purchasePrice * equityPercentDefault)
-const repaymentPeriod = ref(repaymentPeriodDefault)
-const nominelInterestRate = ref(nominelInterestRateDefault)
 
 const equityLimits = computed(() => ({
   min: Math.round(purchasePriceInput.value * equityPercentMin),
   max: Math.round(purchasePriceInput.value * equityPercentMax),
 }))
+
+const clampEquity = (value) => {
+  const { min, max } = equityLimits.value
+  return Math.min(max, Math.max(min, value))
+}
+
+const equity = ref(clampEquity(purchasePrice * equityPercentDefault))
+const repaymentPeriod = ref(repaymentPeriodDefault)
+const nominelInterestRate = ref(nominelInterestRateDefault)
 
 const loanAmount = computed(() => purchasePriceInput.value - equity.value)
 const monthlyCost = computed(() => {
@@ -150,15 +156,7 @@ const effectiveRate = computed(() => {
 })
 
 const onPurchasePriceInput = () => {
-  if (
-    equity.value <= equityLimits.value.max &&
-    equity.value >= equityLimits.value.min
-  )
-    return
-  equity.value = Math.min(
-    equityLimits.value.max,
-    Math.max(equityLimits.value.min, equity.value),
-  )
+  equity.value = clampEquity(equity.value)
 }
 </script>
 
