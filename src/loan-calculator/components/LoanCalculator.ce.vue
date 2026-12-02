@@ -105,6 +105,10 @@ const monthlyCost = computed(() => {
   const nominalRatePerMonth = nominelInterestRate.value / 12 / 100
   const numberOfPayments = repaymentPeriod.value * 12
 
+  if (!nominalRatePerMonth) {
+    return loanAmount.value / numberOfPayments + feeMonthly
+  }
+
   // Calculate monthly installment using annuity formula
   return (
     (loanAmount.value *
@@ -192,8 +196,8 @@ const onPurchasePriceInput = () => {
     />
     <Slider
       :label="t('nominalInterestRate')"
-      :min="Math.round(nominelInterestRateMin)"
-      :max="Math.round(nominelInterestRateMax)"
+      :min="nominelInterestRateMin"
+      :max="nominelInterestRateMax"
       :step="0.1"
       format="percent"
       v-model="nominelInterestRate"
