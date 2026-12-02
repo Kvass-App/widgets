@@ -43,7 +43,7 @@ const {
   feeMonthly = 0,
   repaymentPeriodDefault = 25,
   repaymentPeriodMax = 30,
-  repaymentPeriodMin = 5,
+  repaymentPeriodMin = 1,
   purchasePrice,
   labels = {},
   locale = getLanguage(),
