@@ -4,6 +4,7 @@ import {
   getLabel as getLabelFactory,
   format as formatFactory,
   getLanguage,
+  Translate,
 } from '../../utils/index.js'
 import { Button } from '@kvass/ui'
 import Slider from './Slider.vue'
@@ -33,8 +34,8 @@ export interface Props {
 
 const {
   equityPercentDefault = 0.3,
-  equityPercentMin = 0.15,
-  equityPercentMax = 0.8,
+  equityPercentMin = 0.1,
+  equityPercentMax = 0.9,
   nominelInterestRateDefault = 4.5,
   nominelInterestRateMin = 0,
   nominelInterestRateMax = 10,
@@ -42,7 +43,7 @@ const {
   feeMonthly = 0,
   repaymentPeriodDefault = 25,
   repaymentPeriodMax = 30,
-  repaymentPeriodMin = 5,
+  repaymentPeriodMin = 1,
   purchasePrice,
   labels = {},
   locale = getLanguage(),
@@ -50,18 +51,19 @@ const {
 } = defineProps<Props>()
 
 const t = getLabelFactory(labels, {
-  purchasePrice: 'Kjøpesum',
-  equity: 'Egenkapital',
-  nominalInterestRate: 'Nominell rente',
-  nominalInterestRateShort: 'nom. rente',
-  effectiveInterestRateShort: 'eff. rente',
-  repaymentPeriod: 'Nedbetalingstid',
-  monthlyEstimate: 'Estimert pr. måned',
-  loanAmount: 'Lånesum',
-  cost: 'Kostnad',
-  total: 'Totalt',
-  loanCalculator: 'Lånekalkulator',
-  exclJointDebt: 'ekskl. fellesgjeld',
+  purchasePrice: Translate('purchasePrice'),
+  equity: Translate('equity'),
+  nominalInterestRate: Translate('nominalInterestRate'),
+  nominalInterestRateShort: Translate('nominalInterestRateShort'),
+  effectiveInterestRateShort: Translate('effectiveInterestRateShort'),
+  effectiveInterestRateShortTitle: Translate('effectiveInterestRateShortTitle'),
+  repaymentPeriod: Translate('repaymentPeriod'),
+  monthlyEstimate: Translate('monthlyEstimate'),
+  loanAmount: Translate('loanAmount'),
+  cost: Translate('cost'),
+  total: Translate('total'),
+  loanCalculator: Translate('loanCalculator'),
+  exclJointDebt: Translate('exclJointDebt'),
 })
 
 const currency = formatFactory('currency', {
@@ -69,7 +71,6 @@ const currency = formatFactory('currency', {
   currency: currencyProp,
 })
 
-const capitalize = (v) => v.charAt(0).toUpperCase() + v.substring(1)
 const percent = formatFactory('percent', {
   locale,
   maximumFractionDigits: 2,
@@ -84,19 +85,29 @@ provide(
 )
 
 const purchasePriceInput = ref(purchasePrice)
-const equity = ref(purchasePrice * equityPercentDefault)
-const repaymentPeriod = ref(repaymentPeriodDefault)
-const nominelInterestRate = ref(nominelInterestRateDefault)
 
 const equityLimits = computed(() => ({
   min: Math.round(purchasePriceInput.value * equityPercentMin),
   max: Math.round(purchasePriceInput.value * equityPercentMax),
 }))
 
+const clampEquity = (value) => {
+  const { min, max } = equityLimits.value
+  return Math.min(max, Math.max(min, value))
+}
+
+const equity = ref(clampEquity(purchasePrice * equityPercentDefault))
+const repaymentPeriod = ref(repaymentPeriodDefault)
+const nominelInterestRate = ref(nominelInterestRateDefault)
+
 const loanAmount = computed(() => purchasePriceInput.value - equity.value)
 const monthlyCost = computed(() => {
   const nominalRatePerMonth = nominelInterestRate.value / 12 / 100
   const numberOfPayments = repaymentPeriod.value * 12
+
+  if (!nominalRatePerMonth) {
+    return loanAmount.value / numberOfPayments + feeMonthly
+  }
 
   // Calculate monthly installment using annuity formula
   return (
@@ -149,15 +160,7 @@ const effectiveRate = computed(() => {
 })
 
 const onPurchasePriceInput = () => {
-  if (
-    equity.value <= equityLimits.value.max &&
-    equity.value >= equityLimits.value.min
-  )
-    return
-  equity.value = Math.min(
-    equityLimits.value.max,
-    Math.max(equityLimits.value.min, equity.value),
-  )
+  equity.value = clampEquity(equity.value)
 }
 </script>
 
@@ -193,8 +196,8 @@ const onPurchasePriceInput = () => {
     />
     <Slider
       :label="t('nominalInterestRate')"
-      :min="Math.round(nominelInterestRateMin)"
-      :max="Math.round(nominelInterestRateMax)"
+      :min="nominelInterestRateMin"
+      :max="nominelInterestRateMax"
       :step="0.1"
       format="percent"
       v-model="nominelInterestRate"
@@ -216,7 +219,7 @@ const onPurchasePriceInput = () => {
 
     <div data-part="summary">
       <div>
-        {{ capitalize(t('effectiveInterestRateShort')) }}
+        {{ t('effectiveInterestRateShortTitle') }}
         {{ percent(effectiveRate) }}, {{ currency(loanAmount) }} /
         {{ years(repaymentPeriod) }}.
       </div>
