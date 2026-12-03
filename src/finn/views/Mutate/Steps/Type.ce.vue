@@ -232,7 +232,7 @@ const labels = computed(() => {
 const customMessages = computed(() => {
   return {
     min: `Du må minimum velge :min :attribute når "${Categories.find((v) => v.type === 'ESTATE_PROJECT')?.label}" eller "${Categories.find((v) => v.type === 'ESTATE_PROJECT_LEISURE')?.label}" er valgt som annonse-kategori`,
-    size: `Du kan kun velge :size :attribute når "${selectedCategory.value?.label}" er valgt som annonse-kategori`,
+    size: `Du kan kun velge :size :attribute når "${Categories.find((v) => v.type === 'ESTATE_PROJECT_SINGLE')?.label}" eller "${Categories.find((v) => v.type === 'LEISURE_SALE')?.label}" er valgt som annonse-kategori`,
   }
 })
 
@@ -429,6 +429,11 @@ onMounted(() => {
   }
 
   .category {
+    & + .k-dropdown {
+      max-height: 50vh;
+      overflow-y: auto;
+    }
+
     &__group {
       font-weight: bold;
       padding-inline: var(--k-ui-spacing-sm);
