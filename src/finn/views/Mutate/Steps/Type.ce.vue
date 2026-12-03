@@ -429,6 +429,11 @@ onMounted(() => {
   }
 
   .category {
+    & + .k-dropdown {
+      max-height: 50vh;
+      overflow-y: auto;
+    }
+
     &__group {
       font-weight: bold;
       padding-inline: var(--k-ui-spacing-sm);
