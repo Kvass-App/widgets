@@ -45,7 +45,7 @@ const mapItem = (rawItem) => {
   const item = { ...rawItem, blocks: FlattenBlocks(rawItem.blocks) }
   return {
     id: item.id,
-    title: getTitle(item),
+    title: getTitle(rawItem),
     date: FormatDate(item.publishDate),
     project: item?.project,
     author: item?.author?.name,

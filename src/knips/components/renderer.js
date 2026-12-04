@@ -170,8 +170,12 @@ const BlockList = (props) =>
   })
 BlockList.props = ['blocks']
 
-const getTitle = (item) =>
-  item.blocks.find((b) => ['h1', 'h2'].includes(b.type))?.text
+const getTitle = (item) => {
+  const bodyBlocks = FlattenBlocks(
+    item.blocks.filter((b) => b.type !== 'section' || b.role === 'body'),
+  )
+  return bodyBlocks.find((b) => ['h1', 'h2'].includes(b.type) && b.text)?.text
+}
 
 const getThumbnail = (item) => {
   if (item.featuredImage.type === 'video')
