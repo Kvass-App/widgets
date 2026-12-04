@@ -174,7 +174,10 @@ const getTitle = (item) => {
   const bodyBlocks = FlattenBlocks(
     item.blocks.filter((b) => b.type !== 'section' || b.role === 'body'),
   )
-  return bodyBlocks.find((b) => ['h1', 'h2'].includes(b.type) && b.text)?.text
+  return (
+    bodyBlocks.find((b) => ['h1', 'h2'].includes(b.type) && b.text)?.text ||
+    item.customizedNotification?.metaTitle
+  )
 }
 
 const getThumbnail = (item) => {
