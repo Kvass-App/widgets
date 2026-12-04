@@ -340,6 +340,7 @@ onMounted(() => {
                     content: item.disabledReason,
                     disabled: !item.disabled(units),
                     container: false,
+                    strategy: 'fixed',
                   }"
                 >
                   <Flex class="category__label-wrapper">
