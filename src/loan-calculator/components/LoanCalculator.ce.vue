@@ -63,7 +63,8 @@ const t = getLabelFactory(labels, {
   cost: Translate('cost'),
   total: Translate('total'),
   loanCalculator: Translate('loanCalculator'),
-  exclJointDebt: Translate('exclJointDebt'),
+  purchasePriceExclJointDebt: Translate('purchasePriceExclJointDebt'),
+  loanAmountExclJointDebt: Translate('loanAmountExclJointDebt'),
 })
 
 const currency = formatFactory('currency', {
@@ -172,9 +173,7 @@ const onPurchasePriceInput = () => {
     <Slider
       v-model="purchasePriceInput"
       @update:model-value="onPurchasePriceInput"
-      :label="
-        t('purchasePrice') + (jointDebt ? ' (' + t('exclJointDebt') + ')' : '')
-      "
+      :label="jointDebt ? t('purchasePriceExclJointDebt') : t('purchasePrice')"
       :min="Math.round(purchasePrice / 2)"
       :max="Math.round(purchasePrice * 2)"
       :disabled="purchasePriceFixed"
@@ -211,8 +210,7 @@ const onPurchasePriceInput = () => {
         {{ percent(nominelInterestRate) }} {{ t('nominalInterestRateShort') }}
       </div>
       <div>
-        {{ t('loanAmount')
-        }}{{ jointDebt ? ' (' + t('exclJointDebt') + ')' : '' }}:
+        {{ jointDebt ? t('loanAmountExclJointDebt') : t('loanAmount') }}:
         {{ currency(loanAmount) }}
       </div>
     </div>
