@@ -100,10 +100,15 @@ const setIsHighlighted = (item, index) => {
 
 const getProjectUnitStepUrl = (id: string, step: string = 'basis') => {
   const url = new URL(
-    `${webcomponentProps.tenant}/residentials/${id}/edit/${step}`,
+    `${webcomponentProps.tenant}/residentials/${id.split(':').at(0)}/edit/${step}`,
   )
 
   return url.toString()
+}
+
+const getUnitName = (item) => {
+  if (!item.USER_REFERENCE.includes(':')) return item.HOUSING_UNIT_REF
+  return modelValue.value.units.find((u) => u.id === item.USER_REFERENCE).name
 }
 </script>
 
@@ -144,7 +149,7 @@ const getProjectUnitStepUrl = (id: string, step: string = 'basis') => {
       </template>
 
       <template #unit="{ item, rowIndex: index }">
-        <span> {{ item.HOUSING_UNIT_REF }}</span>
+        <span>{{ getUnitName(item) }}</span>
         <template v-if="validatorComp[index].error">
           <Icon
             class="unit-table__error disable-focus-modal"
