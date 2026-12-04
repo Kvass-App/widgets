@@ -100,7 +100,7 @@ const setIsHighlighted = (item, index) => {
 
 const getProjectUnitStepUrl = (id: string, step: string = 'basis') => {
   const url = new URL(
-    `${webcomponentProps.tenant}/residentials/${id}/edit/${step}`,
+    `${webcomponentProps.tenant}/residentials/${id.split(':').at(0)}/edit/${step}`,
   )
 
   return url.toString()
