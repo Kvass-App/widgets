@@ -79,7 +79,7 @@ function Translate(key, plural = 1, options = {}) {
   }
 
   if (options instanceof Array) {
-    const splitPattern = /\{.*?\}/
+    const splitPattern = /\{.*?\}/g
     const replaceValues = value.match(splitPattern)
 
     replaceValues?.forEach((i, index) => {

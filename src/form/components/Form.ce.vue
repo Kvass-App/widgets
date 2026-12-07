@@ -315,6 +315,11 @@ function getValidation(item) {
       return item.required === 'yes' ? 'numeric|required' : ''
     case 'checkbox':
       return item.required === 'yes' ? 'accepted' : ''
+    case 'checklist': {
+      const min = parseInt(item.min)
+      if (min) return ['required', `min:${min}`]
+      return item.required === 'yes' ? 'required' : ''
+    }
     case 'postcode':
       return item.required === 'yes' ? ['required', 'postcode'] : ['postcode']
     default:
@@ -382,6 +387,11 @@ function getFieldOptions(i, key) {
           fileSizeError: t('fileSizeError'),
         },
       }
+      return base
+
+    case 'checklist':
+      base.options.props.min = parseInt(i.min)
+      base.options.props.max = parseInt(i.max)
       return base
 
     case 'checkbox':

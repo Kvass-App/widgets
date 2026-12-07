@@ -17,6 +17,10 @@
   "purchasePriceExclJointDebt": "Koopsom (excl. gezamenlijke schuld)",
   "repaymentPeriod": "Looptijd",
   "select": "Selecteer",
+  "selectAtLeast": "Selecteer er minimaal {0}",
+  "selectBetween": "Selecteer er tussen {0} en {1}",
+  "selectExactly": "Selecteer er {0}",
+  "selectUpTo": "Selecteer maximaal {0}",
   "total": "Totaal",
   "view360": "360°-weergave"
 }
