@@ -1,5 +1,6 @@
 {
   "autocompleteAddressAlert": "Haben Sie noch keine Adresse? Den Cursor auf der Karte bewegen, um die Position zu setzen.",
+  "betweenValidation": "Das :attribute Feld muss zwischen :min und :max liegen.",
   "cancel": "Abbrechen",
   "confirm": "Bestätigen",
   "copy": "Kopieren",
@@ -46,5 +47,6 @@
   "somethingWentWrong": "Etwas ist schiefgelaufen",
   "total": "Gesamt",
   "uploadFont": "Schriftart hochladen",
+  "urlValidation": "Das Format von :attribute ist ungültig.",
   "view360": "360°-Ansicht"
 }

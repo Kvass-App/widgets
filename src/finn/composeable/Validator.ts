@@ -1,8 +1,15 @@
 import { ValidatorUtils, useValidator } from '@kvass/ui'
+import { Translate } from '../../utils'
 
 import nb from 'validatorjs/src/lang/nb_NO'
 
-ValidatorUtils.setLabels(nb)
+ValidatorUtils.setLabels({
+  ...nb,
+  required: Translate('requiredValidation'),
+  email: Translate('emailValidation'),
+  url: Translate('urlValidation'),
+  between: Translate('betweenValidation'),
+})
 
 const EMAIL_REGEX = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/
 

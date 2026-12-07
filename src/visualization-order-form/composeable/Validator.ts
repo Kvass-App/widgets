@@ -1,4 +1,5 @@
 import { ValidatorUtils, useValidator } from '@kvass/ui'
+import { Translate } from '../../utils'
 
 import engMessages from 'validatorjs/src/lang/en'
 import nbMessages from 'validatorjs/src/lang/nb_NO'
@@ -22,7 +23,13 @@ const setValidatorLangauge = async (lang: string) => {
 
   const langMessages = languageFiles[lang]()
 
-  return ValidatorUtils.setLabels(langMessages)
+  return ValidatorUtils.setLabels({
+    ...langMessages,
+    required: Translate('requiredValidation'),
+    email: Translate('emailValidation'),
+    url: Translate('urlValidation'),
+    between: Translate('betweenValidation'),
+  })
 }
 
 setValidatorLangauge('en')
