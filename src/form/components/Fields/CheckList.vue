@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, watch } from 'vue'
 import { Checkbox } from '@kvass/ui'
 
 const props = defineProps({
@@ -24,22 +24,23 @@ watch(
   { immediate: true },
 )
 
-const itemsComp = computed(() => {
-  return props.items.map((i) => {
-    return {
-      [i.id]: true,
-      label: i.label,
-    }
-  })
-})
+const isChecked = (item) => multipleState.value.some((v) => v[item.id])
+
+const onChange = (item, checked) => {
+  const others = multipleState.value.filter((v) => !v[item.id])
+  multipleState.value = checked
+    ? [...others, { [item.id]: true, label: item.label }]
+    : others
+}
 </script>
 
 <template>
   <Checkbox
-    v-for="item in itemsComp"
-    v-model="multipleState"
-    :value="item"
+    v-for="item in items"
+    :key="item.id"
+    :modelValue="isChecked(item)"
     :label="item.label"
+    @update:modelValue="(checked) => onChange(item, checked)"
   />
 </template>
 
