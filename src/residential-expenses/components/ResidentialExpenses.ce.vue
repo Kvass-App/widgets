@@ -26,6 +26,7 @@ const defaultLabels = {
     'Du har friheten til å nedbetale fellesgjelden i det tempoet som passer deg, og se de månedlige kostnadene synke tilsvarende. Prøv deg frem og finn den balansen som gir deg den beste boopplevelsen – det er du som styrer!',
   deposit: 'Innskudd',
   jointDept: 'Fellesgjeld',
+  fee: 'Omkostninger',
   jointDeptInterest: 'Renter fellesgjeld**',
   monthlyCosts: 'Månedlige utgifter*',
   monthlyCostsAnnotation:
@@ -43,6 +44,10 @@ const props = defineProps({
     ...PropEnumValidator(['fixed', 'percent']),
   },
   jointDept: Number,
+  fee: {
+    type: Number,
+    default: 0,
+  },
   jointDeptInterestRate: Number,
   operatingCosts: Number,
   partOwnershipEnabled: Boolean,
@@ -104,6 +109,7 @@ const defaultJointDept = convert(
   props.price,
 )
 const total = computed(() => props.price + defaultJointDept)
+const totalPrice = computed(() => total.value + props.fee)
 const defaultDeposit = total.value - defaultJointDept
 const deposit = ref(defaultDeposit)
 const depositInput = ref(defaultDeposit)
@@ -201,7 +207,7 @@ const getLabel = (key) => {
       <tr>
         <td>{{ getLabel('price') }}</td>
         <td>
-          {{ currency(total, { rounding: Math.ceil }) }}
+          {{ currency(totalPrice, { rounding: Math.ceil }) }}
         </td>
       </tr>
     </table>
@@ -300,6 +306,14 @@ const getLabel = (key) => {
         <td>
           <span data-field="value">{{
             currency(jointDept, { rounding: Math.ceil })
+          }}</span>
+        </td>
+      </tr>
+      <tr v-if="fee && isVisible('fee')">
+        <td>{{ getLabel('fee') }}</td>
+        <td>
+          <span data-field="value">{{
+            currency(fee, { rounding: Math.ceil })
           }}</span>
         </td>
       </tr>
