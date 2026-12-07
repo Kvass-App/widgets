@@ -8,8 +8,11 @@ import nb from 'validatorjs/src/lang/nb_NO'
 import en from 'validatorjs/src/lang/en'
 import se from 'validatorjs/src/lang/se'
 import da from 'validatorjs/src/lang/da'
+import de from 'validatorjs/src/lang/de'
+import fr from 'validatorjs/src/lang/fr'
+import nl from 'validatorjs/src/lang/nl'
 
-const langs = { nb, en, sv: se, da }
+const langs = { nb, nn: nb, en, sv: se, da, de, fr, nl }
 
 Object.keys(langs).forEach((key) => {
   lang._set(key, langs[key])

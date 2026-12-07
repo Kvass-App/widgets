@@ -1,5 +1,5 @@
 <script setup>
-import { Slugify, Translate } from '../../utils'
+import { Slugify, Translate, getLanguage } from '../../utils'
 import { onMounted, ref, watch, computed } from 'vue'
 import { createFormSubmit, submitToEndpoint } from '../api'
 import useValidator from '../../composables/useValidator.js'
@@ -139,7 +139,7 @@ const visited = ref([])
 const t = (i, options) => Translate(i, 1, options)
 const { validator, onChange, getFieldError, isFieldValid } = useValidator(
   t,
-  'nb',
+  getLanguage(),
 )
 
 const hideFormFieldLabelOn = ['checkbox', 'privacy']
