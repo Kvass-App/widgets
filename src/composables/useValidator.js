@@ -17,6 +17,11 @@ Object.keys(langs).forEach((key) => {
 
 export default function useValidator(t, lang = 'nb') {
   Validator.useLang(lang)
+  Validator.setMessages(lang, {
+    ...Validator.getMessages(lang),
+    required: t('requiredValidation'),
+    email: t('emailValidation'),
+  })
 
   // register custom validation
   Validator.register(
