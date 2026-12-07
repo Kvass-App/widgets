@@ -1,5 +1,6 @@
 {
   "autocompleteAddressAlert": "Har du ingen adresse enda? Flytt markøren på kartet for å sette posisjon.",
+  "betweenValidation": ":attribute må være mellom :min og :max.",
   "cancel": "Avbryt",
   "confirm": "Bekreft",
   "copy": "Kopier",
@@ -72,5 +73,6 @@
   "submit": "Send inn {x}",
   "total": "Totalt",
   "uploadFont": "Last opp skrifttype",
+  "urlValidation": ":attribute har ugyldig format.",
   "view360": "360° visning"
 }

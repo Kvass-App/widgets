@@ -1,5 +1,6 @@
 {
   "autocompleteAddressAlert": "Vous n’avez pas encore l’adresse ? Déplacer le repère sur la carte pour définir la position.",
+  "betweenValidation": "Le champ :attribute doit être compris entre :min et :max.",
   "cancel": "Annuler",
   "confirm": "Confirmer",
   "copy": "Copier",
@@ -72,5 +73,6 @@
   "submit": "Soumettre {x}",
   "total": "au total",
   "uploadFont": "Téléverser une police",
+  "urlValidation": "Le format du champ :attribute est invalide.",
   "view360": "Vue à 360°"
 }

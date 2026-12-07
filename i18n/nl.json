@@ -1,4 +1,5 @@
 {
+  "betweenValidation": "Het :attribute veld moet tussen :min en :max liggen.",
   "cost": "Kosten",
   "delete": "Verwijderen",
   "effectiveInterestRateShort": "eff. rente",
@@ -24,5 +25,6 @@
   "selectExactly": "Selecteer er {0}",
   "selectUpTo": "Selecteer maximaal {0}",
   "total": "Totaal",
+  "urlValidation": "Het :attribute veld heeft een ongeldig formaat.",
   "view360": "360°-weergave"
 }

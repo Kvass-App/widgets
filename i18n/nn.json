@@ -1,4 +1,5 @@
 {
+  "betweenValidation": ":attribute må vere mellom :min og :max.",
   "cost": "Kostnad",
   "delete": "Slett",
   "effectiveInterestRateShort": "eff. rente",
@@ -38,5 +39,6 @@
   "somethingWentWrong": "Noko gjekk gale",
   "submit": "Send inn {x}\n",
   "total": "Totalt",
+  "urlValidation": ":attribute har ugyldig format.",
   "view360": "360° visning"
 }

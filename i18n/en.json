@@ -1,5 +1,6 @@
 {
   "autocompleteAddressAlert": "Don’t have an address yet? Move the marker on the map to set the position.",
+  "betweenValidation": "The :attribute field must be between :min and :max.",
   "cancel": "Cancel",
   "confirm": "Confirm",
   "copy": "Copy",
@@ -72,5 +73,6 @@
   "submit": "Submit {x}",
   "total": "Total",
   "uploadFont": "Upload font",
+  "urlValidation": "The :attribute format is invalid.",
   "view360": "360° view"
 }
