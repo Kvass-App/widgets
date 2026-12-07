@@ -26,6 +26,7 @@ const defaultLabels = {
     'Du har friheten til å nedbetale fellesgjelden i det tempoet som passer deg, og se de månedlige kostnadene synke tilsvarende. Prøv deg frem og finn den balansen som gir deg den beste boopplevelsen – det er du som styrer!',
   deposit: 'Innskudd',
   jointDept: 'Fellesgjeld',
+  fee: 'Omkostninger',
   jointDeptInterest: 'Renter fellesgjeld**',
   monthlyCosts: 'Månedlige utgifter*',
   monthlyCostsAnnotation:
@@ -43,6 +44,10 @@ const props = defineProps({
     ...PropEnumValidator(['fixed', 'percent']),
   },
   jointDept: Number,
+  fee: {
+    type: Number,
+    default: 0,
+  },
   jointDeptInterestRate: Number,
   operatingCosts: Number,
   partOwnershipEnabled: Boolean,
@@ -103,12 +108,17 @@ const defaultJointDept = convert(
   props.jointDeptType,
   props.price,
 )
-const total = computed(() => props.price + defaultJointDept)
-const defaultDeposit = total.value - defaultJointDept
+const priceWithJointDept = computed(() => props.price + defaultJointDept)
+const total = computed(() => priceWithJointDept.value + props.fee)
+const defaultDeposit = priceWithJointDept.value - defaultJointDept
 const deposit = ref(defaultDeposit)
 const depositInput = ref(defaultDeposit)
 const step = computed(() => {
-  return Math.min(getDivisor(defaultDeposit), getDivisor(total.value), 10000)
+  return Math.min(
+    getDivisor(defaultDeposit),
+    getDivisor(priceWithJointDept.value),
+    10000,
+  )
 })
 
 const depositMarkers = computed(() => {
@@ -121,12 +131,13 @@ const depositMarkers = computed(() => {
     ...Array(count)
       .fill(undefined)
       .map((v, i) => stepStart + step * (i + 1)),
-    total.value,
+    priceWithJointDept.value,
   ]
 })
 
 const partOwnershipDeposit = computed(() => {
-  const discount = total.value * ((props.partOwnershipDiscount || 0) / 100)
+  const discount =
+    priceWithJointDept.value * ((props.partOwnershipDiscount || 0) / 100)
   return (defaultDeposit - discount) * (partOwnership.value / 100)
 })
 
@@ -158,7 +169,7 @@ watch(deposit, (val) => (depositInput.value = val))
 
 const onDepositInputBlur = () => {
   depositInput.value = Math.min(
-    total.value,
+    priceWithJointDept.value,
     Math.max(defaultDeposit, depositInput.value),
   )
   deposit.value = depositInput.value
@@ -265,7 +276,7 @@ const getLabel = (key) => {
       <Slider
         v-model="deposit"
         :min="defaultDeposit"
-        :max="total"
+        :max="priceWithJointDept"
         :step="step"
         :marker="depositMarkers"
         :marker-highlight="true"
@@ -300,6 +311,14 @@ const getLabel = (key) => {
         <td>
           <span data-field="value">{{
             currency(jointDept, { rounding: Math.ceil })
+          }}</span>
+        </td>
+      </tr>
+      <tr v-if="fee && isVisible('fee')">
+        <td>{{ getLabel('fee') }}</td>
+        <td>
+          <span data-field="value">{{
+            currency(fee, { rounding: Math.ceil })
           }}</span>
         </td>
       </tr>
