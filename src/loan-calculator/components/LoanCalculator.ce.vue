@@ -20,6 +20,7 @@ export interface Props {
   feeEstablishing?: number
   feeMonthly?: number
   insuranceRate?: number
+  purchaseCosts?: number
   repaymentPeriodDefault?: number
   repaymentPeriodMax?: number
   repaymentPeriodMin?: number
@@ -43,6 +44,7 @@ const {
   feeEstablishing = 0,
   feeMonthly = 0,
   insuranceRate = 0,
+  purchaseCosts = 0,
   repaymentPeriodDefault = 25,
   repaymentPeriodMax = 30,
   repaymentPeriodMin = 1,
@@ -102,7 +104,9 @@ const equity = ref(clampEquity(purchasePrice * equityPercentDefault))
 const repaymentPeriod = ref(repaymentPeriodDefault)
 const nominelInterestRate = ref(nominelInterestRateDefault)
 
-const loanAmount = computed(() => purchasePriceInput.value - equity.value)
+const loanAmount = computed(
+  () => purchasePriceInput.value + purchaseCosts - equity.value,
+)
 const monthlyInsurance = computed(
   () => (loanAmount.value * insuranceRate) / 100 / 12,
 )
@@ -225,6 +229,11 @@ const onPurchasePriceInput = () => {
         {{ percent(nominelInterestRate) }} {{ t('nominalInterestRateShort') }}
       </div>
       <div>{{ loanAmountLabel }}</div>
+      <div v-if="purchaseCosts">
+        {{
+          translateWithValues('purchaseCostsValue', [currency(purchaseCosts)])
+        }}
+      </div>
       <div v-if="insuranceRate">
         {{
           translateWithValues('insurancePerMonthValue', [
