@@ -31,8 +31,15 @@ const formatting = computed(() => {
           .formatToParts(model.value)
           .find((part) => part.type === 'unit').value,
       }
-    case 'percent':
-      return { suffix: '%' }
+    case 'percent': {
+      const radix = new Intl.NumberFormat(metadata.value.locale)
+        .formatToParts(1.1)
+        .find((part) => part.type === 'decimal').value
+      return {
+        suffix: '%',
+        mask: { mask: Number, radix, mapToRadix: ['.', ','], scale: 2 },
+      }
+    }
     default:
       return {}
   }
