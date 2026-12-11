@@ -19,6 +19,7 @@ export interface Props {
   nominelInterestRateMax?: number
   feeEstablishing?: number
   feeMonthly?: number
+  insuranceRate?: number
   repaymentPeriodDefault?: number
   repaymentPeriodMax?: number
   repaymentPeriodMin?: number
@@ -41,6 +42,7 @@ const {
   nominelInterestRateMax = 10,
   feeEstablishing = 0,
   feeMonthly = 0,
+  insuranceRate = 0,
   repaymentPeriodDefault = 25,
   repaymentPeriodMax = 30,
   repaymentPeriodMin = 1,
@@ -101,12 +103,17 @@ const repaymentPeriod = ref(repaymentPeriodDefault)
 const nominelInterestRate = ref(nominelInterestRateDefault)
 
 const loanAmount = computed(() => purchasePriceInput.value - equity.value)
+const monthlyInsurance = computed(
+  () => (loanAmount.value * insuranceRate) / 100 / 12,
+)
 const monthlyCost = computed(() => {
   const nominalRatePerMonth = nominelInterestRate.value / 12 / 100
   const numberOfPayments = repaymentPeriod.value * 12
 
   if (!nominalRatePerMonth) {
-    return loanAmount.value / numberOfPayments + feeMonthly
+    return (
+      loanAmount.value / numberOfPayments + feeMonthly + monthlyInsurance.value
+    )
   }
 
   // Calculate monthly installment using annuity formula
@@ -115,7 +122,8 @@ const monthlyCost = computed(() => {
       nominalRatePerMonth *
       Math.pow(1 + nominalRatePerMonth, numberOfPayments)) /
       (Math.pow(1 + nominalRatePerMonth, numberOfPayments) - 1) +
-    feeMonthly
+    feeMonthly +
+    monthlyInsurance.value
   )
 })
 const totalCost = computed(() => {
@@ -217,6 +225,13 @@ const onPurchasePriceInput = () => {
         {{ percent(nominelInterestRate) }} {{ t('nominalInterestRateShort') }}
       </div>
       <div>{{ loanAmountLabel }}</div>
+      <div v-if="insuranceRate">
+        {{
+          translateWithValues('insurancePerMonthValue', [
+            currency(monthlyInsurance),
+          ])
+        }}
+      </div>
     </div>
 
     <div data-part="summary">
