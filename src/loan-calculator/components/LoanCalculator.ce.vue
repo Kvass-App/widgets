@@ -19,6 +19,8 @@ export interface Props {
   nominelInterestRateMax?: number
   feeEstablishing?: number
   feeMonthly?: number
+  insuranceRate?: number
+  purchaseCosts?: number
   repaymentPeriodDefault?: number
   repaymentPeriodMax?: number
   repaymentPeriodMin?: number
@@ -41,10 +43,13 @@ const {
   nominelInterestRateMax = 10,
   feeEstablishing = 0,
   feeMonthly = 0,
+  insuranceRate = 0,
+  purchaseCosts = 0,
   repaymentPeriodDefault = 25,
   repaymentPeriodMax = 30,
   repaymentPeriodMin = 1,
   purchasePrice,
+  jointDebt,
   labels = {},
   locale = getLanguage(),
   currency: currencyProp = 'NOK',
@@ -59,13 +64,11 @@ const t = getLabelFactory(labels, {
   effectiveInterestRateShortTitle: Translate('effectiveInterestRateShortTitle'),
   repaymentPeriod: Translate('repaymentPeriod'),
   monthlyEstimate: Translate('monthlyEstimate'),
-  loanAmount: Translate('loanAmount'),
-  cost: Translate('cost'),
-  total: Translate('total'),
   loanCalculator: Translate('loanCalculator'),
   purchasePriceExclJointDebt: Translate('purchasePriceExclJointDebt'),
-  loanAmountExclJointDebt: Translate('loanAmountExclJointDebt'),
 })
+
+const translateWithValues = (key, values) => Translate(key, 1, values)
 
 const currency = formatFactory('currency', {
   locale,
@@ -101,13 +104,20 @@ const equity = ref(clampEquity(purchasePrice * equityPercentDefault))
 const repaymentPeriod = ref(repaymentPeriodDefault)
 const nominelInterestRate = ref(nominelInterestRateDefault)
 
-const loanAmount = computed(() => purchasePriceInput.value - equity.value)
+const loanAmount = computed(
+  () => purchasePriceInput.value + purchaseCosts - equity.value,
+)
+const monthlyInsurance = computed(
+  () => (loanAmount.value * insuranceRate) / 100 / 12,
+)
 const monthlyCost = computed(() => {
   const nominalRatePerMonth = nominelInterestRate.value / 12 / 100
   const numberOfPayments = repaymentPeriod.value * 12
 
   if (!nominalRatePerMonth) {
-    return loanAmount.value / numberOfPayments + feeMonthly
+    return (
+      loanAmount.value / numberOfPayments + feeMonthly + monthlyInsurance.value
+    )
   }
 
   // Calculate monthly installment using annuity formula
@@ -116,7 +126,8 @@ const monthlyCost = computed(() => {
       nominalRatePerMonth *
       Math.pow(1 + nominalRatePerMonth, numberOfPayments)) /
       (Math.pow(1 + nominalRatePerMonth, numberOfPayments) - 1) +
-    feeMonthly
+    feeMonthly +
+    monthlyInsurance.value
   )
 })
 const totalCost = computed(() => {
@@ -158,6 +169,14 @@ const effectiveRate = computed(() => {
   const monthlyRate = calculateMonthlyRate() // Calculate monthly rate using binary search
   const effectiveAnnualRate = Math.pow(1 + monthlyRate, 12) - 1 // Convert to annual effective rate
   return effectiveAnnualRate * 100 // Return percentage
+})
+
+const loanAmountLabel = computed(() => {
+  const amount = currency(loanAmount.value)
+  if (jointDebt) {
+    return translateWithValues('loanAmountExclJointDebtValue', [amount])
+  }
+  return translateWithValues('loanAmountValue', [amount])
 })
 
 const onPurchasePriceInput = () => {
@@ -209,9 +228,18 @@ const onPurchasePriceInput = () => {
         {{ percent(effectiveRate) }} {{ t('effectiveInterestRateShort') }} /
         {{ percent(nominelInterestRate) }} {{ t('nominalInterestRateShort') }}
       </div>
-      <div>
-        {{ jointDebt ? t('loanAmountExclJointDebt') : t('loanAmount') }}:
-        {{ currency(loanAmount) }}
+      <div>{{ loanAmountLabel }}</div>
+      <div v-if="purchaseCosts">
+        {{
+          translateWithValues('purchaseCostsValue', [currency(purchaseCosts)])
+        }}
+      </div>
+      <div v-if="insuranceRate">
+        {{
+          translateWithValues('insurancePerMonthValue', [
+            currency(monthlyInsurance),
+          ])
+        }}
       </div>
     </div>
 
@@ -222,8 +250,12 @@ const onPurchasePriceInput = () => {
         {{ years(repaymentPeriod) }}.
       </div>
       <div>
-        {{ t('cost') }}: {{ currency(totalCost) }} / {{ t('total') }}:
-        {{ currency(totalCost + loanAmount) }}
+        {{
+          translateWithValues('costAndTotalValue', [
+            currency(totalCost),
+            currency(totalCost + loanAmount),
+          ])
+        }}
       </div>
     </div>
 
