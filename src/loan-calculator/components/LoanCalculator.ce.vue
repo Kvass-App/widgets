@@ -45,6 +45,7 @@ const {
   repaymentPeriodMax = 30,
   repaymentPeriodMin = 1,
   purchasePrice,
+  jointDebt,
   labels = {},
   locale = getLanguage(),
   currency: currencyProp = 'NOK',
@@ -59,13 +60,11 @@ const t = getLabelFactory(labels, {
   effectiveInterestRateShortTitle: Translate('effectiveInterestRateShortTitle'),
   repaymentPeriod: Translate('repaymentPeriod'),
   monthlyEstimate: Translate('monthlyEstimate'),
-  loanAmount: Translate('loanAmount'),
-  cost: Translate('cost'),
-  total: Translate('total'),
   loanCalculator: Translate('loanCalculator'),
   purchasePriceExclJointDebt: Translate('purchasePriceExclJointDebt'),
-  loanAmountExclJointDebt: Translate('loanAmountExclJointDebt'),
 })
+
+const translateWithValues = (key, values) => Translate(key, 1, values)
 
 const currency = formatFactory('currency', {
   locale,
@@ -160,6 +159,14 @@ const effectiveRate = computed(() => {
   return effectiveAnnualRate * 100 // Return percentage
 })
 
+const loanAmountLabel = computed(() => {
+  const amount = currency(loanAmount.value)
+  if (jointDebt) {
+    return translateWithValues('loanAmountExclJointDebtValue', [amount])
+  }
+  return translateWithValues('loanAmountValue', [amount])
+})
+
 const onPurchasePriceInput = () => {
   equity.value = clampEquity(equity.value)
 }
@@ -209,10 +216,7 @@ const onPurchasePriceInput = () => {
         {{ percent(effectiveRate) }} {{ t('effectiveInterestRateShort') }} /
         {{ percent(nominelInterestRate) }} {{ t('nominalInterestRateShort') }}
       </div>
-      <div>
-        {{ jointDebt ? t('loanAmountExclJointDebt') : t('loanAmount') }}:
-        {{ currency(loanAmount) }}
-      </div>
+      <div>{{ loanAmountLabel }}</div>
     </div>
 
     <div data-part="summary">
@@ -222,8 +226,12 @@ const onPurchasePriceInput = () => {
         {{ years(repaymentPeriod) }}.
       </div>
       <div>
-        {{ t('cost') }}: {{ currency(totalCost) }} / {{ t('total') }}:
-        {{ currency(totalCost + loanAmount) }}
+        {{
+          translateWithValues('costAndTotalValue', [
+            currency(totalCost),
+            currency(totalCost + loanAmount),
+          ])
+        }}
       </div>
     </div>
 
