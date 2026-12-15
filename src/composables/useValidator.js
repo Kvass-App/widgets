@@ -21,10 +21,11 @@ Object.keys(langs).forEach((key) => {
 export default function useValidator(t, lang = 'nb') {
   Validator.useLang(lang)
   Validator.setMessages(lang, {
-    required_unless: t('requiredValidation'),
-    required_without: t('requiredValidation'),
     ...Validator.getMessages(lang),
     required: t('requiredValidation'),
+    required_if: t('requiredValidation'),
+    required_unless: t('requiredValidation'),
+    required_without: t('requiredValidation'),
     email: t('emailValidation'),
     url: t('urlValidation'),
     between: t('betweenValidation'),
