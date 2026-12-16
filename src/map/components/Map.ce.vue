@@ -79,6 +79,11 @@ const props = defineProps({
   address: String,
 
   aspectRatio: String,
+
+  /**
+   * The marker legend as JSON: [{"label":"…","color":"…"}]. An item without color gets the default pin color
+   */
+  legend: String,
 })
 
 const selected = ref('')
@@ -135,6 +140,11 @@ const markersComp = computed(() => {
   return JSON.parse(props.markers)
 })
 
+const legendComp = computed(() => {
+  if (!props.legend) return
+  return JSON.parse(props.legend)
+})
+
 const mapOptions = reactive({
   style: props.theme,
   accessToken: props.mapboxApiToken,
@@ -160,6 +170,7 @@ const markerIcon = reactive({
         :center="centerComp"
         :marker-icon="markerIcon"
         :card-theme="cardTheme"
+        :legend="legendComp"
       />
       <div class="widgets-kvass-map__search-content">
         <div v-if="description" v-html="description"></div>
@@ -235,6 +246,7 @@ const markerIcon = reactive({
       :aspect-ratio="aspectRatio"
       :center="centerComp"
       :marker-icon="markerIcon"
+      :legend="legendComp"
     />
   </LazyLoad>
 </template>

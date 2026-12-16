@@ -14,7 +14,7 @@
     "@img-comparison-slider/vue": "^8.0.0",
     "@kvass/elements": "3.0.0",
     "@kvass/location-selector": "^1.0.39",
-    "@kvass/map": "^1.0.21",
+    "@kvass/map": "^1.0.22",
     "@kvass/storage": "^1.1.0",
     "@kvass/ui": "3.1.0",
     "@kvass/unit-selector": "3.2.5",
