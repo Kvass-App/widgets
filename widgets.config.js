@@ -96,12 +96,6 @@ export default {
     description:
       'Neighborhood profile with demographics, distances and ratings (Nabolagsprofil)',
   },
-  'visualization-order-form': {
-    path: './src/visualization-order-form/main.js',
-    description:
-      'Form for ordering 3D visualizations from Kvass, in Kvass admin',
-    isInternal: true,
-  },
   'google-search-console': {
     path: './src/google-search-console/main.js',
     description:
